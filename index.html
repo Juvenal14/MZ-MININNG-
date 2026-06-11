@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>MZ Mining - Plataforma Oficial de Mineração</title>
+
+    <meta name="theme-color" content="#1a202c" />
+    <meta name="description" content="MZ Mining - Invista em máquinas de mineração da série MZ e acompanhe seus rendimentos em tempo real." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+      /* Preloader simples para evitar tela branca enquanto o React carrega */
+      body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: #0f172a; /* Fundo escuro premium */
+        color: #f8fafc;
+      }
+      #app-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #0f172a;
+        z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #1e293b;
+        border-top: 5px solid #10b981; /* Verde M-Pesa / Sucesso */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .loading-text {
+        margin-top: 20px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-loading">
+      <div class="spinner"></div>
+      <div class="loading-text">MZ MINING CONECTANDO...</div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <script>
+      // Remove o preloader assim que o app estiver pronto
+      window.addEventListener('DOMContentLoaded', () => {
+        const loader = document.getElementById('app-loading');
+        if (loader) {
+          setTimeout(() => {
+            loader.style.opacity = '0';
+            setTimeout(() => loader.remove(), 300);
+          }, 500);
+        }
+      });
+    </script>
+  </body>
+</html>
